@@ -1,0 +1,54 @@
+{
+  "name": "dentset-ai-landing",
+  "version": "2.0.0",
+  "description": "Advanced AI-powered dental practice management platform - Landing page",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "type-check": "tsc --noEmit",
+    "analyze": "cross-env ANALYZE=true next build"
+  },
+  "dependencies": {
+    "next": "^14.2.33",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "framer-motion": "^10.16.4",
+    "lucide-react": "^0.294.0",
+    "clsx": "^2.0.0",
+    "tailwind-merge": "^2.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.6.0",
+    "@types/react": "19.1.15",
+    "autoprefixer": "^10.4.18",
+    "postcss": "^8.4.35",
+    "tailwindcss": "^3.4.10",
+    "typescript": "^5.4.5",
+    "cross-env": "^7.0.3",
+    "@next/bundle-analyzer": "^14.2.33"
+  },
+  "keywords": [
+    "dental",
+    "ai",
+    "artificial-intelligence",
+    "whatsapp",
+    "appointment-booking",
+    "practice-management",
+    "healthcare",
+    "telemedicine",
+    "patient-communication"
+  ],
+  "author": "DentSet AI Team",
+  "license": "PROPRIETARY",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dentset-ai/dental-ai-landing.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dentset-ai/dental-ai-landing/issues"
+  },
+  "homepage": "https://dentset.ai"
+}
