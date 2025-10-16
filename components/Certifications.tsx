@@ -1,144 +1,88 @@
+import type { Messages } from '@/lib/i18n';
+import { BadgeCheck, FileText, ShieldCheck, ShieldPlus } from 'lucide-react';
+
 import { Card } from './ui/Card';
 
 interface CertificationsProps {
-  t: any;
+  t: Messages;
 }
+
+const CERT_ICONS = [ShieldCheck, FileText, BadgeCheck, ShieldPlus, BadgeCheck, ShieldCheck] as const;
 
 export function Certifications({ t }: CertificationsProps) {
   const certifications = [
-    {
-      name: t.certifications?.hipaa || 'HIPAA Compliant',
-      description: t.certifications?.hipaaDesc || 'Patient data protection and privacy compliance',
-      icon: '🛡️',
-      verified: true
-    },
-    {
-      name: t.certifications?.gdpr || 'GDPR Compliant',
-      description: t.certifications?.gdprDesc || 'European data protection regulations compliance',
-      icon: '🔒',
-      verified: true
-    },
-    {
-      name: t.certifications?.soc2 || 'SOC 2 Type II',
-      description: t.certifications?.soc2Desc || 'Security, availability, and confidentiality standards',
-      icon: '✅',
-      verified: true
-    },
-    {
-      name: t.certifications?.iso27001 || 'ISO 27001',
-      description: t.certifications?.iso27001Desc || 'Information security management system',
-      icon: '🏆',
-      verified: true
-    },
-    {
-      name: 'Dental Board Approved',
-      description: 'Approved by major dental regulatory bodies',
-      icon: '🦷',
-      verified: true
-    },
-    {
-      name: '99.9% Uptime SLA',
-      description: 'Guaranteed service availability and reliability',
-      icon: '⚡',
-      verified: true
-    }
+    { name: t.certifications.hipaa, description: t.certifications.hipaaDesc },
+    { name: t.certifications.gdpr, description: t.certifications.gdprDesc },
+    { name: t.certifications.soc2, description: t.certifications.soc2Desc },
+    { name: t.certifications.iso27001, description: t.certifications.iso27001Desc },
+    ...t.certifications.extras,
   ];
 
   const stats = [
-    { number: '10,000+', label: 'Dental Clinics' },
-    { number: '50+', label: 'Countries' },
-    { number: '99.7%', label: 'AI Accuracy' },
-    { number: '24/7', label: 'Support' }
+    { value: '10,000+', label: t.trustBadges.metricClinics },
+    { value: '50+', label: t.trustBadges.metricCountries },
+    { value: '99.7%', label: t.trustBadges.metricAccuracy },
+    { value: '24/7', label: t.trustBadges.metricSupport },
   ];
 
   return (
-        <section id="faq" className="py-24 bg-gradient-to-br from-brand-secondary/5 via-white to-surface-soft">
+    <section id="compliance" className="bg-gradient-to-br from-brand-secondary/5 via-white to-surface-soft py-24">
       <div className="mx-auto max-w-7xl px-4">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-primary/10 text-brand-primary text-sm font-medium mb-6">
-            <div className="w-2 h-2 bg-brand-primary rounded-full animate-pulse"></div>
-            {t.certifications?.badge || 'Trusted & Certified'}
+        <div className="mb-16 text-center">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-brand-primary/10 px-4 py-2 text-sm font-medium text-brand-primary">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-brand-primary" />
+            {t.certifications.badge}
           </div>
-          <h2 className="text-4xl lg:text-5xl font-bold text-text-base mb-6">
-            {t.certifications?.title || 'Trusted by Dental Professionals Worldwide'}
-          </h2>
-          <p className="text-xl text-text-mute max-w-3xl mx-auto">
-            {t.certifications?.subtitle || 'Our platform meets the highest standards of security, compliance, and reliability in the dental industry'}
-          </p>
+          <h2 className="mb-6 text-4xl font-bold text-text-base lg:text-5xl">{t.certifications.title}</h2>
+          <p className="mx-auto max-w-3xl text-xl text-text-mute">{t.certifications.subtitle}</p>
         </div>
 
-        {/* Stats */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
-          {stats.map((stat, index) => (
-            <div key={index} className="text-center">
-              <div className="text-4xl lg:text-5xl font-bold text-brand-primary mb-2">
-                {stat.number}
-              </div>
-              <div className="text-sm text-text-mute font-medium">
-                {stat.label}
-              </div>
+        <div className="mb-16 grid grid-cols-2 gap-8 lg:grid-cols-4">
+          {stats.map((stat) => (
+            <div key={stat.label} className="text-center">
+              <div className="text-4xl font-bold text-brand-primary lg:text-5xl">{stat.value}</div>
+              <div className="text-sm text-text-mute">{stat.label}</div>
             </div>
           ))}
         </div>
 
-        {/* Certifications Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {certifications.map((cert, index) => (
-            <Card 
-              key={index} 
-              className="p-6 hover:shadow-card-hover transition-all duration-300 group border-0 bg-white/80 backdrop-blur-sm"
-            >
-              <div className="flex items-start gap-4">
-                <div className="text-4xl group-hover:scale-110 transition-transform duration-300">
-                  {cert.icon}
-                </div>
-                <div className="flex-1">
-                  <div className="flex items-center gap-2 mb-2">
-                    <h3 className="text-lg font-bold text-text-base group-hover:text-brand-primary transition-colors duration-300">
-                      {cert.name}
-                    </h3>
-                    {cert.verified && (
-                      <div className="w-5 h-5 bg-green-500 rounded-full flex items-center justify-center">
-                        <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
-                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {certifications.map((cert, index) => {
+            const Icon = CERT_ICONS[index];
+            return (
+              <Card
+                key={cert.name}
+                className="group border-0 bg-white/80 p-6 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+              >
+                <div className="flex items-start gap-4">
+                  <span className="inline-flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-primary/10 to-brand-accent/10 text-brand-primary transition-transform duration-300 group-hover:scale-110">
+                    <Icon className="h-6 w-6" strokeWidth={1.8} />
+                  </span>
+                  <div>
+                    <div className="mb-2 flex items-center gap-2">
+                      <h3 className="text-lg font-bold text-text-base transition-colors duration-300 group-hover:text-brand-primary">
+                        {cert.name}
+                      </h3>
+                      <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500">
+                        <svg className="h-3 w-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                          <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 111.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" />
                         </svg>
-                      </div>
-                    )}
+                      </span>
+                    </div>
+                    <p className="text-sm text-text-mute">{cert.description}</p>
                   </div>
-                  <p className="text-sm text-text-mute leading-relaxed">
-                    {cert.description}
-                  </p>
                 </div>
-              </div>
-            </Card>
-          ))}
+              </Card>
+            );
+          })}
         </div>
 
-        {/* Trust Indicators */}
         <div className="mt-16 text-center">
-          <div className="inline-flex items-center gap-8 px-8 py-6 bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg border border-border-soft">
-            <div className="text-sm text-text-mute">
-              {t.certifications?.trustText || 'Trusted by leading dental practices in'}
-            </div>
-            <div className="flex items-center gap-4">
-              <div className="text-2xl font-bold text-brand-primary">50+</div>
-              <div className="text-sm text-text-mute">Countries</div>
-            </div>
-            <div className="w-px h-8 bg-border-soft"></div>
-            <div className="flex items-center gap-4">
-              <div className="text-2xl font-bold text-brand-primary">10,000+</div>
-              <div className="text-sm text-text-mute">Clinics</div>
-            </div>
-            <div className="w-px h-8 bg-border-soft"></div>
-            <div className="flex items-center gap-4">
-              <div className="text-2xl font-bold text-brand-primary">99.9%</div>
-              <div className="text-sm text-text-mute">Uptime</div>
-            </div>
+          <div className="inline-flex flex-wrap items-center justify-center gap-8 rounded-2xl border border-border-soft bg-white/80 px-8 py-6 shadow-lg backdrop-blur-sm">
+            <span className="text-sm text-text-mute">{t.certifications.trustText}</span>
           </div>
         </div>
       </div>
     </section>
   );
 }
-

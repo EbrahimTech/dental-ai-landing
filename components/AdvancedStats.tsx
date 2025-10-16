@@ -1,130 +1,178 @@
+import type { Messages } from '@/lib/i18n';
+import { CalendarCheck, Clock, LineChart, ShieldCheck } from 'lucide-react';
+
 import { Card } from './ui/Card';
+import { RevealOnScroll, GradientOrb } from './VisualEffects';
 
 interface AdvancedStatsProps {
-  t: any;
+  t: Messages;
 }
 
 export function AdvancedStats({ t }: AdvancedStatsProps) {
-  const mainStats = [
+  const headlineStats = [
     {
-      number: '≤10s',
-      label: t.advancedStats?.responseTime || 'Response Time',
-      description: t.advancedStats?.responseTimeDesc || 'Average time to first response',
-      icon: '⚡',
-      color: 'text-green-500'
+      value: t.stats.values.s1,
+      label: t.advancedStats.responseTime,
+      description: t.advancedStats.responseTimeDesc,
+      Icon: Clock,
     },
     {
-      number: '+52%',
-      label: t.advancedStats?.conversionRate || 'Conversion Rate',
-      description: t.advancedStats?.conversionRateDesc || 'Increase in appointment bookings',
-      icon: '📈',
-      color: 'text-blue-500'
+      value: t.stats.values.s2,
+      label: t.advancedStats.conversionRate,
+      description: t.advancedStats.conversionRateDesc,
+      Icon: LineChart,
     },
     {
-      number: '-40%',
-      label: t.advancedStats?.noShowRate || 'No-Show Rate',
-      description: t.advancedStats?.noShowRateDesc || 'Reduction in missed appointments',
-      icon: '📉',
-      color: 'text-red-500'
+      value: t.stats.values.s3,
+      label: t.advancedStats.noShowRate,
+      description: t.advancedStats.noShowRateDesc,
+      Icon: CalendarCheck,
     },
     {
-      number: '24/7',
-      label: t.advancedStats?.availability || 'Availability',
-      description: t.advancedStats?.availabilityDesc || 'Round-the-clock patient support',
-      icon: '🕐',
-      color: 'text-purple-500'
-    }
+      value: t.stats.values.s4,
+      label: t.advancedStats.availability,
+      description: t.advancedStats.availabilityDesc,
+      Icon: ShieldCheck,
+    },
   ];
 
   const detailedStats = [
     {
-      category: t.advancedStats?.performance || 'Performance',
+      title: t.advancedStats.performance,
       stats: [
-        { label: t.advancedStats?.aiAccuracy || 'AI Accuracy', value: '99.7%', description: t.advancedStats?.aiAccuracyDesc || 'Understanding dental terminology' },
-        { label: t.advancedStats?.uptime || 'Uptime', value: '99.9%', description: t.advancedStats?.uptimeDesc || 'Service availability' },
-        { label: t.advancedStats?.responseTime || 'Response Time', value: '≤10s', description: t.advancedStats?.responseTimeDesc || 'Average first response' }
-      ]
+        {
+          label: t.advancedStats.aiAccuracy,
+          value: '99.7%',
+          description: t.advancedStats.aiAccuracyDesc,
+        },
+        {
+          label: t.advancedStats.uptime,
+          value: '99.9%',
+          description: t.advancedStats.uptimeDesc,
+        },
+        {
+          label: t.advancedStats.responseTime,
+          value: t.stats.values.s1,
+          description: t.advancedStats.responseTimeDesc,
+        },
+      ],
     },
     {
-      category: t.advancedStats?.businessImpact || 'Business Impact',
+      title: t.advancedStats.businessImpact,
       stats: [
-        { label: t.advancedStats?.bookingIncrease || 'Booking Increase', value: '+52%', description: t.advancedStats?.bookingIncreaseDesc || 'More appointments booked' },
-        { label: t.advancedStats?.noShowReduction || 'No-Show Reduction', value: '-40%', description: t.advancedStats?.noShowReductionDesc || 'Fewer missed appointments' },
-        { label: t.advancedStats?.revenueGrowth || 'Revenue Growth', value: '+35%', description: t.advancedStats?.revenueGrowthDesc || 'Average practice revenue' }
-      ]
+        {
+          label: t.advancedStats.bookingIncrease,
+          value: '+52%',
+          description: t.advancedStats.bookingIncreaseDesc,
+        },
+        {
+          label: t.advancedStats.noShowReduction,
+          value: '-40%',
+          description: t.advancedStats.noShowReductionDesc,
+        },
+        {
+          label: t.advancedStats.revenueGrowth,
+          value: '+35%',
+          description: t.advancedStats.revenueGrowthDesc,
+        },
+      ],
     },
     {
-      category: t.advancedStats?.globalReach || 'Global Reach',
+      title: t.advancedStats.globalReach,
       stats: [
-        { label: t.advancedStats?.languages || 'Languages', value: '50+', description: t.advancedStats?.languagesDesc || 'Supported languages' },
-        { label: t.advancedStats?.countries || 'Countries', value: '50+', description: t.advancedStats?.countriesDesc || 'Active countries' },
-        { label: t.advancedStats?.clinics || 'Clinics', value: '10,000+', description: t.advancedStats?.clinicsDesc || 'Dental practices' }
-      ]
-    }
+        {
+          label: t.advancedStats.languages,
+          value: '50+',
+          description: t.advancedStats.languagesDesc,
+        },
+        {
+          label: t.advancedStats.countries,
+          value: '50+',
+          description: t.advancedStats.countriesDesc,
+        },
+        {
+          label: t.advancedStats.clinics,
+          value: '10,000+',
+          description: t.advancedStats.clinicsDesc,
+        },
+      ],
+    },
   ];
 
   return (
-    <section id="hero" className="py-24 bg-gradient-to-br from-surface-soft via-white to-brand-secondary/5">
-      <div className="mx-auto max-w-7xl px-4">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-primary/10 text-brand-primary text-sm font-medium mb-6">
-            <div className="w-2 h-2 bg-brand-primary rounded-full animate-pulse"></div>
-            {t.advancedStats?.badge || 'Proven Results'}
+    <section id="insights" className="relative overflow-hidden bg-gradient-to-br from-surface-soft via-white to-brand-secondary/5 py-24">
+      {/* Background effects */}
+      <div className="absolute inset-0 bg-dental-pattern opacity-5" />
+      <GradientOrb 
+        size={256} 
+        color="primary" 
+        intensity={0.05} 
+        className="top-0 left-1/4" 
+      />
+      <GradientOrb 
+        size={320} 
+        color="accent" 
+        intensity={0.05} 
+        className="bottom-0 right-1/4" 
+      />
+      
+      <div className="relative mx-auto max-w-7xl px-4">
+        <div className="mb-16 text-center animate-fade-in-up">
+          <div className="mb-6 inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-brand-primary/10 to-brand-accent/10 px-6 py-3 text-sm font-semibold text-brand-primary backdrop-blur-sm border border-brand-primary/20 shadow-soft">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-brand-primary" />
+            <span className="gradient-text-static">{t.advancedStats.badge}</span>
           </div>
-          <h2 className="text-4xl lg:text-5xl font-bold text-text-base mb-6">
-            {t.advancedStats?.title || 'Numbers That Speak for Themselves'}
+          <h2 className="mb-6 text-4xl font-bold text-text-base lg:text-5xl font-display">
+            <span className="gradient-text-static">{t.advancedStats.title}</span>
           </h2>
-          <p className="text-xl text-text-mute max-w-3xl mx-auto">
-            {t.advancedStats?.subtitle || 'Real data from thousands of dental practices worldwide showing the impact of DentSet AI'}
-          </p>
+          <p className="mx-auto max-w-3xl text-xl text-text-mute leading-relaxed">{t.advancedStats.subtitle}</p>
         </div>
 
-        {/* Main Stats */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-          {mainStats.map((stat, index) => (
-            <Card 
-              key={index} 
-              className="p-6 text-center hover:shadow-card-hover transition-all duration-300 group border-0 bg-white/80 backdrop-blur-sm"
+        <div className="mb-16 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {headlineStats.map(({ value, label, description, Icon }, index) => (
+            <Card
+              key={label}
+              className="group border-0 bg-white/80 p-8 text-center shadow-card transition-all duration-500 hover:-translate-y-2 hover:shadow-card-strong card-hover backdrop-blur-sm animate-fade-in-up"
+              style={{ animationDelay: `${index * 0.1}s` }}
             >
-              <div className="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">
-                {stat.icon}
+              <div className="mb-6 inline-flex h-16 w-16 items-center justify-center rounded-3xl bg-gradient-to-br from-brand-primary/10 to-brand-accent/10 text-brand-primary transition-all duration-300 group-hover:scale-110 group-hover:shadow-glow">
+                <Icon className="h-7 w-7" strokeWidth={1.8} />
               </div>
-              <div className={`text-4xl font-bold mb-2 ${stat.color}`}>
-                {stat.number}
+              <div className="mb-3 text-4xl font-bold text-brand-primary group-hover:scale-105 transition-transform duration-300">
+                {value}
               </div>
-              <div className="text-lg font-semibold text-text-base mb-2">
-                {stat.label}
+              <div className="mb-3 text-xl font-bold text-text-base group-hover:text-brand-primary transition-colors duration-300">
+                {label}
               </div>
-              <div className="text-sm text-text-mute">
-                {stat.description}
-              </div>
+              <p className="text-sm text-text-mute leading-relaxed group-hover:text-text-base transition-colors duration-300">
+                {description}
+              </p>
             </Card>
           ))}
         </div>
 
-        {/* Detailed Stats */}
-        <div className="grid lg:grid-cols-3 gap-8">
-          {detailedStats.map((category, categoryIndex) => (
-            <Card 
-              key={categoryIndex} 
-              className="p-8 hover:shadow-card-hover transition-all duration-300 border-0 bg-white/80 backdrop-blur-sm"
+        <div className="grid gap-8 lg:grid-cols-3">
+          {detailedStats.map((group, groupIndex) => (
+            <Card
+              key={group.title}
+              className="group border-0 bg-white/80 p-8 shadow-card transition-all duration-500 hover:-translate-y-2 hover:shadow-card-strong card-hover backdrop-blur-sm animate-fade-in-up"
+              style={{ animationDelay: `${(groupIndex + 4) * 0.1}s` }}
             >
-              <h3 className="text-2xl font-bold text-text-base mb-6 text-center">
-                {category.category}
+              <h3 className="mb-8 text-center text-2xl font-bold text-text-base font-display group-hover:text-brand-primary transition-colors duration-300">
+                {group.title}
               </h3>
               <div className="space-y-6">
-                {category.stats.map((stat, statIndex) => (
-                  <div key={statIndex} className="flex items-center justify-between">
+                {group.stats.map((stat, statIndex) => (
+                  <div key={stat.label} className="group/stat flex items-center justify-between gap-4 p-4 rounded-xl bg-gradient-to-r from-surface-soft/50 to-white/50 transition-all duration-300 hover:from-brand-primary/5 hover:to-brand-accent/5">
                     <div className="flex-1">
-                      <div className="text-sm text-text-mute mb-1">
+                      <div className="mb-1 text-sm font-semibold text-text-base group-hover/stat:text-brand-primary transition-colors duration-300">
                         {stat.label}
                       </div>
-                      <div className="text-xs text-text-light">
+                      <div className="text-xs text-text-mute group-hover/stat:text-text-base transition-colors duration-300">
                         {stat.description}
                       </div>
                     </div>
-                    <div className="text-2xl font-bold text-brand-primary">
+                    <div className="text-2xl font-bold text-brand-primary group-hover/stat:scale-110 transition-transform duration-300">
                       {stat.value}
                     </div>
                   </div>
@@ -134,19 +182,20 @@ export function AdvancedStats({ t }: AdvancedStatsProps) {
           ))}
         </div>
 
-        {/* Bottom CTA */}
-        <div className="text-center mt-16">
-          <div className="inline-flex items-center gap-4 px-8 py-4 bg-gradient-to-r from-brand-primary to-brand-accent text-white rounded-2xl shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all duration-300 cursor-pointer">
-            <span className="text-lg font-semibold">
-              {t.advancedStats?.cta || 'See These Results in Your Practice'}
-            </span>
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+        <div className="mt-16 text-center animate-fade-in-up" style={{ animationDelay: '0.8s' }}>
+          <a
+            href="#demo"
+            className="group inline-flex items-center gap-4 rounded-2xl bg-gradient-to-r from-brand-primary to-brand-accent px-10 py-5 text-lg font-bold text-white shadow-2xl transition-all duration-300 hover:-translate-y-2 hover:shadow-glow button-glow overflow-hidden"
+          >
+            <span className="relative flex items-center gap-3">
+            {t.advancedStats.cta}
+              <svg className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0-5 5m5-5H6" />
             </svg>
-          </div>
+            </span>
+          </a>
         </div>
       </div>
     </section>
   );
 }
-

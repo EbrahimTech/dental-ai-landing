@@ -1,36 +1,42 @@
 'use client';
+
 import { useState } from 'react';
-import { Input } from './ui/Input';
-import { Button } from './ui/Button';
+
+import type { Locale, Messages } from '@/lib/i18n';
 import { track } from '@/lib/analytics';
 import { isE164 } from '@/lib/validators';
 
+import { Button } from './ui/Button';
+import { Input } from './ui/Input';
+
 type Notice = { type: 'success' | 'error'; message: string } | null;
 
-export function DemoForm({ t, locale }: { t: any; locale: 'ar' | 'en' }) {
+interface DemoFormProps {
+  t: Messages;
+  locale: Locale;
+}
+
+export function DemoForm({ t, locale }: DemoFormProps) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | undefined>();
   const [notice, setNotice] = useState<Notice>(null);
 
-  async function submit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
     setError(undefined);
     setNotice(null);
 
-    const fd = new FormData(e.currentTarget);
+    const formData = new FormData(event.currentTarget);
     const payload = {
-      name: (fd.get('name') || '').toString().trim(),
-      phone: (fd.get('phone') || '').toString().trim(),
+      name: (formData.get('name') || '').toString().trim(),
+      phone: (formData.get('phone') || '').toString().trim(),
+      clinic: (formData.get('clinic') || '').toString().trim(),
       locale,
       source: 'landing-demo',
     };
 
     if (!isE164(payload.phone)) {
-      setError(
-        locale === 'ar'
-          ? 'الرجاء إدخال رقم واتساب صالح بصيغة دولية (E.164)، مثل: +9055xxxxxxxx.'
-          : 'Please enter a valid WhatsApp number in E.164 format, e.g. +9055xxxxxxxx.'
-      );
+      setError(t.demo.invalidPhone);
       return;
     }
 
@@ -38,17 +44,18 @@ export function DemoForm({ t, locale }: { t: any; locale: 'ar' | 'en' }) {
       setLoading(true);
       track('demo_form_submit', { locale, valid_phone: true });
 
-      // في وضع الواجهة فقط: نستدعي مسار المحاكاة/التمرير
-      const res = await fetch('/api/leads/demo', {
+      const response = await fetch('/api/leads/demo', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
 
-      if (!res.ok) throw new Error('Bad status');
+      if (!response.ok) {
+        throw new Error('Bad status');
+      }
 
       setNotice({ type: 'success', message: t.demo.success });
-      (e.currentTarget as HTMLFormElement).reset();
+      event.currentTarget.reset();
     } catch (err) {
       setNotice({ type: 'error', message: t.demo.error });
     } finally {
@@ -57,23 +64,20 @@ export function DemoForm({ t, locale }: { t: any; locale: 'ar' | 'en' }) {
   }
 
   return (
-    <section id="demo" className="py-24 bg-gradient-to-br from-brand-secondary/5 via-white to-surface-soft">
+    <section id="demo" className="bg-gradient-to-br from-brand-secondary/5 via-white to-surface-soft py-24">
       <div className="mx-auto max-w-7xl px-4">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-primary/10 text-brand-primary text-sm font-medium mb-6">
-            <div className="w-2 h-2 bg-brand-primary rounded-full animate-pulse"></div>
+        <div className="mb-16 text-center">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-brand-primary/10 px-4 py-2 text-sm font-medium text-brand-primary">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-brand-primary" />
             {t.demo.badge}
           </div>
-          <h2 className="text-4xl lg:text-5xl font-bold text-text-base mb-6">
-            {t.demo.mainTitle} <span className="gradient-text">{t.demo.mainTitleHighlight}</span>
+          <h2 className="text-4xl font-bold text-text-base lg:text-5xl">
+            {t.demo.mainTitle}{' '}
+            <span className="gradient-text">{t.demo.mainTitleHighlight}</span>
           </h2>
-          <p className="text-xl text-text-mute max-w-3xl mx-auto">
-            {t.demo.description}
-          </p>
+          <p className="mx-auto mt-6 max-w-3xl text-xl text-text-mute">{t.demo.description}</p>
         </div>
 
-        {/* شريط تنبيه بسيط بدل Toast خارجي */}
         {notice && (
           <div
             className={`mb-6 rounded-xl border px-4 py-3 text-sm ${
@@ -86,18 +90,17 @@ export function DemoForm({ t, locale }: { t: any; locale: 'ar' | 'en' }) {
           </div>
         )}
 
-        <div className="grid lg:grid-cols-2 gap-16 items-stretch">
-          {/* بطاقة النموذج */}
+        <div className="grid items-stretch gap-16 lg:grid-cols-2">
           <div className="relative">
-            <div className="absolute -inset-4 bg-gradient-to-r from-brand-primary to-brand-accent rounded-3xl blur-2xl opacity-20"></div>
-            <div className="relative rounded-3xl border-0 bg-white/80 backdrop-blur-sm p-8 shadow-2xl">
-              <h3 className="text-2xl font-bold text-text-base mb-4">{t.demo.formTitle}</h3>
-              <p className="text-text-mute mb-8">{t.demo.formSubtitle}</p>
+            <div className="absolute -inset-4 rounded-3xl bg-gradient-to-r from-brand-primary to-brand-accent opacity-20 blur-2xl" />
+            <div className="relative rounded-3xl border-0 bg-white/80 p-8 shadow-2xl backdrop-blur-sm">
+              <h3 className="mb-4 text-2xl font-bold text-text-base">{t.demo.formTitle}</h3>
+              <p className="mb-8 text-text-mute">{t.demo.formSubtitle}</p>
 
               <form onSubmit={submit} className="grid gap-6">
                 <label className="grid gap-2">
                   <span className="text-sm font-medium text-text-base">{t.demo.name}</span>
-                  <Input name="name" placeholder={t.demo.namePh} />
+                  <Input name="name" placeholder={t.demo.namePh} required />
                 </label>
 
                 <label className="grid gap-2">
@@ -115,69 +118,65 @@ export function DemoForm({ t, locale }: { t: any; locale: 'ar' | 'en' }) {
                   <select
                     name="lang"
                     defaultValue={locale}
-                    className="h-12 px-4 rounded-xl border border-border-soft bg-white focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 transition-colors"
+                    className="h-12 rounded-xl border border-border-soft bg-white px-4 transition-colors focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20"
                   >
-                    <option value="ar">العربية</option>
-                    <option value="en">English</option>
+                    <option value="ar">{t.demo.langAr}</option>
+                    <option value="en">{t.demo.langEn}</option>
                   </select>
                 </label>
 
-                {error && <div className="text-sm text-red-600 bg-red-50 p-3 rounded-lg">{error}</div>}
+                {error && <div className="rounded-lg bg-red-50 p-3 text-sm text-red-600">{error}</div>}
 
                 <Button
                   disabled={loading}
-                  className={`w-full h-12 bg-gradient-to-r from-brand-primary to-brand-accent text-white font-semibold rounded-xl shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all duration-300 ${loading ? 'opacity-70' : ''}`}
+                  className={`h-12 w-full rounded-xl bg-gradient-to-r from-brand-primary to-brand-accent text-white shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl ${
+                    loading ? 'opacity-70' : ''
+                  }`}
                 >
                   {loading ? t.demo.sending : t.demo.cta}
                 </Button>
 
-                <p className="text-xs text-text-light leading-relaxed">{t.demo.privacy}</p>
+                <p className="text-xs leading-relaxed text-text-light">{t.demo.privacy}</p>
               </form>
             </div>
           </div>
 
-          {/* بطاقة المعاينة */}
           <div className="relative">
-            <div className="absolute -inset-4 bg-gradient-to-r from-brand-accent to-brand-primary rounded-3xl blur-2xl opacity-20"></div>
-            <div className="relative rounded-3xl border-0 bg-white/80 backdrop-blur-sm p-8 shadow-2xl">
-              <h3 className="text-2xl font-bold text-text-base mb-6">{t.demo.preview}</h3>
-              
-              {/* Chat Preview */}
+            <div className="absolute -inset-4 rounded-3xl bg-gradient-to-r from-brand-accent to-brand-primary opacity-20 blur-2xl" />
+            <div className="relative rounded-3xl border-0 bg-white/80 p-8 shadow-2xl backdrop-blur-sm">
+              <h3 className="mb-6 text-2xl font-bold text-text-base">{t.demo.preview}</h3>
+
               <div className="space-y-4">
                 <div className="flex justify-start">
-                  <div className="bg-surface-soft rounded-2xl rounded-tl-sm px-5 py-4 max-w-[85%] shadow-sm">
-                    <div className="text-sm text-text-base font-medium">{t.chat.hl1}</div>
-                    <div className="text-xs text-text-mute mt-2">10:30 AM</div>
+                  <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-surface-soft px-5 py-4 shadow-sm">
+                    <div className="text-sm font-medium text-text-base">{t.chat.hl1}</div>
+                    <div className="mt-2 text-xs text-text-mute">10:30</div>
                   </div>
                 </div>
-                
                 <div className="flex justify-end">
-                  <div className="bg-gradient-to-br from-brand-primary to-brand-accent text-white rounded-2xl rounded-tr-sm px-5 py-4 max-w-[85%] shadow-lg">
+                  <div className="max-w-[85%] rounded-2xl rounded-tr-sm bg-gradient-to-br from-brand-primary to-brand-accent px-5 py-4 text-white shadow-lg">
                     <div className="text-sm font-medium">{t.chat.hl2}</div>
-                    <div className="text-xs text-white/70 mt-2">10:31 AM</div>
+                    <div className="mt-2 text-xs text-white/70">10:31</div>
                   </div>
                 </div>
-                
                 <div className="flex justify-end">
-                  <div className="bg-gradient-to-br from-brand-primary to-brand-accent text-white rounded-2xl rounded-tr-sm px-5 py-4 max-w-[85%] shadow-lg">
+                  <div className="max-w-[85%] rounded-2xl rounded-tr-sm bg-gradient-to-br from-brand-primary to-brand-accent px-5 py-4 text-white shadow-lg">
                     <div className="text-sm font-medium">{t.chat.hl3}</div>
-                    <div className="text-xs text-white/70 mt-2">10:31 AM</div>
+                    <div className="mt-2 text-xs text-white/70">10:31</div>
                   </div>
                 </div>
-                
                 <div className="flex justify-start">
-                  <div className="bg-surface-soft rounded-2xl rounded-tl-sm px-5 py-4 max-w-[85%] shadow-sm">
-                    <div className="text-sm text-text-base font-medium">{t.chat.hl4}</div>
-                    <div className="text-xs text-text-mute mt-2">10:32 AM</div>
+                  <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-surface-soft px-5 py-4 shadow-sm">
+                    <div className="text-sm font-medium text-text-base">{t.chat.hl4}</div>
+                    <div className="mt-2 text-xs text-text-mute">10:32</div>
                   </div>
                 </div>
               </div>
 
-              {/* Features */}
               <div className="mt-8 grid grid-cols-2 gap-4">
-                {Object.values(t.demo.features).map((feature, index) => (
-                  <div key={index} className="flex items-center gap-2 text-sm text-text-mute">
-                    <div className="w-2 h-2 bg-brand-primary rounded-full"></div>
+                {Object.values(t.demo.features).map((feature) => (
+                  <div key={feature} className="flex items-center gap-2 text-sm text-text-mute">
+                    <span className="h-2 w-2 rounded-full bg-brand-primary" />
                     {feature}
                   </div>
                 ))}

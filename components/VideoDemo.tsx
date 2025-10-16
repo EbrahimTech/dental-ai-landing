@@ -1,157 +1,149 @@
 'use client';
+
 import { useState } from 'react';
+import type { Messages } from '@/lib/i18n';
+import { Brain, Clock, MessageCircle, Sparkles } from 'lucide-react';
+
 import { Card } from './ui/Card';
 
 interface VideoDemoProps {
-  t: any;
+  t: Messages;
 }
+
+const FEATURE_ICONS = [Brain, Sparkles, Clock, MessageCircle] as const;
 
 export function VideoDemo({ t }: VideoDemoProps) {
   const [isPlaying, setIsPlaying] = useState(false);
 
   const features = [
     {
-      icon: '🎯',
-      title: t.videoDemo?.smartUnderstanding || 'Smart Understanding',
-      description: t.videoDemo?.smartUnderstandingDesc || 'AI instantly recognizes dental terminology and patient needs'
+      title: t.videoDemo.smartUnderstanding,
+      description: t.videoDemo.smartUnderstandingDesc,
     },
     {
-      icon: '⚡',
-      title: t.videoDemo?.instantResponse || 'Instant Response',
-      description: t.videoDemo?.instantResponseDesc || 'Patients get immediate replies within 10 seconds'
+      title: t.videoDemo.instantResponse,
+      description: t.videoDemo.instantResponseDesc,
     },
     {
-      icon: '📅',
-      title: t.videoDemo?.smartBooking || 'Smart Booking',
-      description: t.videoDemo?.smartBookingDesc || 'Automatically suggests optimal appointment times'
+      title: t.videoDemo.smartBooking,
+      description: t.videoDemo.smartBookingDesc,
     },
     {
-      icon: '🔄',
-      title: t.videoDemo?.followUp || 'Follow-up',
-      description: t.videoDemo?.followUpDesc || 'Sends reminders and handles rescheduling'
-    }
+      title: t.videoDemo.followUp,
+      description: t.videoDemo.followUpDesc,
+    },
   ];
 
   return (
-        <section id="how" className="py-24 bg-gradient-to-br from-brand-secondary/5 via-white to-surface-soft">
+    <section id="demo-video" className="bg-gradient-to-br from-brand-secondary/5 via-white to-surface-soft py-24">
       <div className="mx-auto max-w-7xl px-4">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-primary/10 text-brand-primary text-sm font-medium mb-6">
-            <div className="w-2 h-2 bg-brand-primary rounded-full animate-pulse"></div>
-            {t.videoDemo?.badge || 'See It In Action'}
+        <div className="mb-16 text-center">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-brand-primary/10 px-4 py-2 text-sm font-medium text-brand-primary">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-brand-primary" />
+            {t.videoDemo.badge}
           </div>
-          <h2 className="text-4xl lg:text-5xl font-bold text-text-base mb-6">
-            {t.videoDemo?.title || 'Watch DentSet AI Work Its Magic'}
-          </h2>
-          <p className="text-xl text-text-mute max-w-3xl mx-auto">
-            {t.videoDemo?.subtitle || 'See how our AI transforms patient communication in real-time with this interactive demo'}
-          </p>
+          <h2 className="mb-6 text-4xl font-bold text-text-base lg:text-5xl">{t.videoDemo.title}</h2>
+          <p className="mx-auto max-w-3xl text-xl text-text-mute">{t.videoDemo.subtitle}</p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          {/* Video Section */}
+        <div className="grid items-center gap-16 lg:grid-cols-2">
           <div className="relative">
-            <div className="absolute -inset-4 bg-gradient-to-r from-brand-primary to-brand-accent rounded-3xl blur-2xl opacity-20"></div>
-            <Card className="relative p-8 shadow-2xl border-0 bg-white/80 backdrop-blur-sm">
-              {/* Video Placeholder */}
-              <div className="relative bg-gradient-to-br from-brand-primary/10 to-brand-accent/10 rounded-2xl aspect-video mb-6 overflow-hidden">
+            <div className="absolute -inset-4 rounded-3xl bg-gradient-to-r from-brand-primary to-brand-accent opacity-20 blur-2xl" />
+            <Card className="relative border-0 bg-white/80 p-8 shadow-2xl backdrop-blur-sm">
+              <div className="relative mb-6 aspect-video overflow-hidden rounded-2xl bg-gradient-to-br from-brand-primary/10 to-brand-accent/10">
                 {!isPlaying ? (
-                  <div 
-                    className="absolute inset-0 flex items-center justify-center cursor-pointer group"
+                  <button
+                    type="button"
                     onClick={() => setIsPlaying(true)}
+                    className="group absolute inset-0 flex items-center justify-center focus:outline-none"
+                    aria-label="Play demo video"
                   >
-                    <div className="w-20 h-20 bg-white/90 rounded-full flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform duration-300">
-                      <svg className="w-8 h-8 text-brand-primary ml-1" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M8 5v14l11-7z"/>
+                    <span className="flex h-20 w-20 items-center justify-center rounded-full bg-white/90 text-brand-primary shadow-2xl transition-transform duration-300 group-hover:scale-110">
+                      <svg className="ml-1 h-8 w-8" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z" />
                       </svg>
-                    </div>
-                  </div>
+                    </span>
+                  </button>
                 ) : (
-                  <div className="absolute inset-0 bg-black flex items-center justify-center">
-                    <div className="text-white text-center">
-                      <div className="text-2xl mb-4">🎬 Demo Video Playing</div>
-                      <div className="text-sm opacity-75">Interactive AI demonstration</div>
+                  <div className="absolute inset-0 flex items-center justify-center bg-black">
+                    <div className="text-center text-white">
+                      <div className="mb-4 text-2xl font-semibold">{t.videoDemo.videoTitle}</div>
+                      <div className="text-sm opacity-75">{t.videoDemo.videoDescription}</div>
                     </div>
                   </div>
                 )}
-                
-                {/* Video Controls */}
                 <div className="absolute bottom-4 left-4 right-4 flex items-center gap-4">
-                  <div className="flex-1 bg-black/50 rounded-full h-2">
-                    <div className="bg-brand-primary h-2 rounded-full w-1/3"></div>
+                  <div className="h-2 flex-1 rounded-full bg-black/40">
+                    <div className="h-2 w-1/3 rounded-full bg-brand-primary" />
                   </div>
-                  <div className="flex items-center gap-2">
-                    <button className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-white hover:bg-white/30 transition-colors">
-                      <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>
+                  <div className="flex items-center gap-2 text-white">
+                    <button
+                      type="button"
+                      className="flex h-8 w-8 items-center justify-center rounded-full bg-white/20 transition-colors hover:bg-white/30"
+                      aria-label="Pause"
+                    >
+                      <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M6 4h4v16H6zM14 4h4v16h-4z" />
                       </svg>
                     </button>
-                    <button className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-white hover:bg-white/30 transition-colors">
-                      <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    <button
+                      type="button"
+                      className="flex h-8 w-8 items-center justify-center rounded-full bg-white/20 transition-colors hover:bg-white/30"
+                      aria-label="Rewatch"
+                    >
+                      <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2a10 10 0 00-7.09 17.09l-2 2A1 1 0 004 22h6a1 1 0 001-1v-6a1 1 0 00-1.71-.71l-1.57 1.57A6 6 0 1118 12a1 1 0 102 0 8 8 0 00-8-8z" />
                       </svg>
                     </button>
                   </div>
                 </div>
               </div>
 
-              {/* Video Info */}
               <div className="text-center">
-                <h3 className="text-xl font-bold text-text-base mb-2">
-                  {t.videoDemo?.videoTitle || 'Live AI Demo'}
-                </h3>
-                <p className="text-text-mute">
-                  {t.videoDemo?.videoDescription || 'Watch how DentSet AI handles real patient inquiries'}
-                </p>
+                <h3 className="mb-2 text-xl font-bold text-text-base">{t.videoDemo.videoTitle}</h3>
+                <p className="text-text-mute">{t.videoDemo.videoDescription}</p>
               </div>
             </Card>
           </div>
 
-          {/* Features Section */}
           <div className="space-y-8">
             <div>
-              <h3 className="text-3xl font-bold text-text-base mb-4">
-                {t.videoDemo?.featuresTitle || 'Key Features in Action'}
-              </h3>
-              <p className="text-lg text-text-mute mb-8">
-                {t.videoDemo?.featuresDescription || 'See how our AI handles every aspect of patient communication'}
-              </p>
+              <h3 className="mb-4 text-3xl font-bold text-text-base">{t.videoDemo.featuresTitle}</h3>
+              <p className="text-lg text-text-mute">{t.videoDemo.featuresDescription}</p>
             </div>
 
-            <div className="space-y-6">
-              {features.map((feature, index) => (
-                <div key={index} className="flex items-start gap-4 p-4 rounded-xl hover:bg-surface-soft transition-colors duration-300">
-                  <div className="text-3xl group-hover:scale-110 transition-transform duration-300">
-                    {feature.icon}
+            <div className="space-y-4">
+              {features.map((feature, index) => {
+                const Icon = FEATURE_ICONS[index];
+                return (
+                  <div
+                    key={feature.title}
+                    className="flex items-start gap-4 rounded-xl border border-border-soft/60 p-4 transition-colors duration-300 hover:border-brand-primary/40 hover:bg-surface-soft"
+                  >
+                    <span className="mt-1 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-brand-primary/10 to-brand-accent/10 text-brand-primary">
+                      <Icon className="h-6 w-6" strokeWidth={1.8} />
+                    </span>
+                    <div>
+                      <h4 className="mb-2 text-lg font-semibold text-text-base">{feature.title}</h4>
+                      <p className="text-text-mute">{feature.description}</p>
+                    </div>
                   </div>
-                  <div>
-                    <h4 className="text-lg font-semibold text-text-base mb-2">
-                      {feature.title}
-                    </h4>
-                    <p className="text-text-mute">
-                      {feature.description}
-                    </p>
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
 
-            {/* CTA */}
-            <div className="pt-6">
-              <div className="inline-flex items-center gap-4 px-8 py-4 bg-gradient-to-r from-brand-primary to-brand-accent text-white rounded-2xl shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all duration-300 cursor-pointer">
-                <span className="text-lg font-semibold">
-                  {t.videoDemo?.cta || 'Try It Yourself'}
-                </span>
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                </svg>
-              </div>
-            </div>
+            <a
+              href="#demo"
+              className="inline-flex items-center gap-4 rounded-2xl bg-gradient-to-r from-brand-primary to-brand-accent px-8 py-4 text-lg font-semibold text-white shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl"
+            >
+              {t.videoDemo.cta}
+              <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0-5 5m5-5H6" />
+              </svg>
+            </a>
           </div>
         </div>
       </div>
     </section>
   );
 }
-

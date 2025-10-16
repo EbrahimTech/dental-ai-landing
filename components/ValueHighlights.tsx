@@ -1,72 +1,85 @@
+import type { Messages } from '@/lib/i18n';
+import { BarChart3, BellRing, Languages, Puzzle, Sparkles, TrendingUp } from 'lucide-react';
+
 import { Card } from './ui/Card';
 
-export function ValueHighlights({ t }: { t: any }) {
-  const highlights = [
+interface ValueHighlightsProps {
+  t: Messages;
+}
+
+const ICONS = [Sparkles, TrendingUp, BellRing, Languages, Puzzle, BarChart3] as const;
+
+export function ValueHighlights({ t }: ValueHighlightsProps) {
+  const items = [
     {
-      icon: '⚡',
       title: t.valueHighlights.instant,
-      description: t.valueHighlights.instantDesc || 'Never miss a patient inquiry with instant 24/7 responses'
+      description: t.valueHighlights.instantDesc,
     },
     {
-      icon: '📈',
       title: t.valueHighlights.conversion,
-      description: t.valueHighlights.conversionDesc || 'Convert more inquiries into confirmed appointments'
+      description: t.valueHighlights.conversionDesc,
     },
     {
-      icon: '🔔',
       title: t.valueHighlights.reminders,
-      description: t.valueHighlights.remindersDesc || 'Reduce no-shows with intelligent appointment reminders'
+      description: t.valueHighlights.remindersDesc,
     },
     {
-      icon: '🌍',
       title: t.valueHighlights.multilingual,
-      description: t.valueHighlights.multilingualDesc || 'Serve patients in their preferred language'
+      description: t.valueHighlights.multilingualDesc,
     },
     {
-      icon: '🔗',
       title: t.valueHighlights.integration,
-      description: t.valueHighlights.integrationDesc || 'Seamlessly connect with your existing practice tools'
+      description: t.valueHighlights.integrationDesc,
     },
     {
-      icon: '📊',
       title: t.valueHighlights.analytics,
-      description: t.valueHighlights.analyticsDesc || 'Get insights into your practice performance'
-    }
+      description: t.valueHighlights.analyticsDesc,
+    },
   ];
 
   return (
-        <section id="features" className="py-24 bg-gradient-to-br from-white via-surface-soft to-brand-secondary/5">
-      <div className="mx-auto max-w-7xl px-4">
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-primary/10 text-brand-primary text-sm font-medium mb-6">
-            <div className="w-2 h-2 bg-brand-primary rounded-full animate-pulse"></div>
-            {t.valueHighlights.badge || 'Why Choose DentSet AI?'}
+    <section id="features" className="relative overflow-hidden bg-gradient-to-br from-white via-surface-soft to-brand-secondary/5 py-24">
+      {/* Background effects */}
+      <div className="absolute inset-0 bg-grid-pattern opacity-5" />
+      <div className="absolute top-1/4 right-0 h-96 w-96 rounded-full bg-gradient-to-l from-brand-primary/10 to-transparent blur-3xl animate-float" />
+      <div className="absolute bottom-1/4 left-0 h-80 w-80 rounded-full bg-gradient-to-r from-brand-accent/10 to-transparent blur-3xl animate-float" style={{ animationDelay: '2s' }} />
+      
+      <div className="relative mx-auto max-w-7xl px-4">
+        <div className="mb-16 text-center animate-fade-in-up">
+          <div className="mb-6 inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-brand-primary/10 to-brand-accent/10 px-6 py-3 text-sm font-semibold text-brand-primary backdrop-blur-sm border border-brand-primary/20 shadow-soft">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-brand-primary" />
+            <span className="gradient-text-static">{t.valueHighlights.badge}</span>
           </div>
-          <h2 className="text-4xl lg:text-5xl font-bold text-text-base mb-6">
-            {t.valueHighlights.title}
+          <h2 className="mb-6 text-4xl font-bold text-text-base lg:text-5xl font-display">
+            <span className="gradient-text-static">{t.valueHighlights.title}</span>
           </h2>
-          <p className="text-xl text-text-mute max-w-3xl mx-auto">
-            {t.valueHighlights.subtitle}
-          </p>
+          <p className="mx-auto max-w-3xl text-xl text-text-mute leading-relaxed">{t.valueHighlights.subtitle}</p>
         </div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {highlights.map((highlight, i) => (
-            <Card 
-              key={i} 
-              className="p-8 text-center group hover:shadow-card-hover transition-all duration-300 border-0 bg-white/80 backdrop-blur-sm"
-              style={{ animationDelay: `${i * 0.1}s` }}
-            >
-              <div className="text-5xl mb-6 group-hover:scale-110 transition-transform duration-300">
-                {highlight.icon}
-              </div>
-              <h3 className="text-xl font-bold text-text-base mb-4 group-hover:text-brand-primary transition-colors duration-300">
-                {highlight.title}
-              </h3>
-              <p className="text-text-mute leading-relaxed">
-                {highlight.description}
-              </p>
-            </Card>
-          ))}
+
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {items.map((item, index) => {
+            const Icon = ICONS[index];
+            return (
+              <Card
+                key={item.title}
+                className="group border-0 bg-white/80 p-8 text-center shadow-card transition-all duration-500 hover:-translate-y-3 hover:shadow-card-strong card-hover backdrop-blur-sm animate-fade-in-up"
+                style={{ animationDelay: `${index * 0.1}s` }}
+              >
+                <div className="mb-6 inline-flex h-16 w-16 items-center justify-center rounded-3xl bg-gradient-to-br from-brand-primary/10 to-brand-accent/10 text-brand-primary transition-all duration-300 group-hover:scale-110 group-hover:shadow-glow group-hover:rotate-6">
+                  <Icon className="h-7 w-7" strokeWidth={1.8} />
+                </div>
+                <h3 className="mb-4 text-xl font-bold text-text-base transition-colors duration-300 group-hover:text-brand-primary font-display">
+                  {item.title}
+                </h3>
+                <p className="text-text-mute leading-relaxed group-hover:text-text-base transition-colors duration-300">
+                  {item.description}
+                </p>
+                
+                {/* Decorative element */}
+                <div className="mt-6 h-1 w-0 bg-gradient-to-r from-brand-primary to-brand-accent transition-all duration-500 group-hover:w-full mx-auto rounded-full" />
+              </Card>
+            );
+          })}
         </div>
       </div>
     </section>

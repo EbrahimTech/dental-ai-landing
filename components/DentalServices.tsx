@@ -1,139 +1,131 @@
+import type { Messages } from '@/lib/i18n';
+import type { LucideIcon } from 'lucide-react';
+import { Baby, Building2, LifeBuoy, Sparkles, Smile, Stethoscope } from 'lucide-react';
+
 import { Card } from './ui/Card';
 
 interface DentalServicesProps {
-  t: any;
+  t: Messages;
 }
+
+const SERVICE_ICONS: LucideIcon[] = [Stethoscope, Sparkles, Smile, Baby, Building2, LifeBuoy];
 
 export function DentalServices({ t }: DentalServicesProps) {
   const services = [
     {
-      icon: '🦷',
-      title: t.dentalServices?.general || 'General Dentistry',
-      description: t.dentalServices?.generalDesc || 'Comprehensive dental care including cleanings, fillings, and preventive treatments',
+      title: t.dentalServices.general,
+      description: t.dentalServices.generalDesc,
       features: [
-        t.dentalServices?.cleaning || 'Teeth Cleaning',
-        t.dentalServices?.fillings || 'Fillings',
-        t.dentalServices?.rootCanals || 'Root Canals',
-        t.dentalServices?.extractions || 'Extractions'
-      ]
+        t.dentalServices.cleaning,
+        t.dentalServices.fillings,
+        t.dentalServices.rootCanals,
+        t.dentalServices.extractions,
+      ],
     },
     {
-      icon: '✨',
-      title: t.dentalServices?.cosmetic || 'Cosmetic Dentistry',
-      description: t.dentalServices?.cosmeticDesc || 'Transform your smile with our advanced cosmetic dental procedures',
+      title: t.dentalServices.cosmetic,
+      description: t.dentalServices.cosmeticDesc,
       features: [
-        t.dentalServices?.whitening || 'Teeth Whitening',
-        t.dentalServices?.veneers || 'Veneers',
-        t.dentalServices?.crowns || 'Crowns',
-        t.dentalServices?.bridges || 'Bridges'
-      ]
+        t.dentalServices.whitening,
+        t.dentalServices.veneers,
+        t.dentalServices.crowns,
+        t.dentalServices.bridges,
+      ],
     },
     {
-      icon: '🦴',
-      title: t.dentalServices?.orthodontics || 'Orthodontics',
-      description: t.dentalServices?.orthodonticsDesc || 'Straighten your teeth with our modern orthodontic treatments',
+      title: t.dentalServices.orthodontics,
+      description: t.dentalServices.orthodonticsDesc,
       features: [
-        t.dentalServices?.braces || 'Braces',
-        t.dentalServices?.invisalign || 'Invisalign',
-        t.dentalServices?.retainers || 'Retainers',
-        t.dentalServices?.spaceMaintainers || 'Space Maintainers'
-      ]
+        t.dentalServices.braces,
+        t.dentalServices.invisalign,
+        t.dentalServices.retainers,
+        t.dentalServices.spaceMaintainers,
+      ],
     },
     {
-      icon: '👶',
-      title: t.dentalServices?.pediatric || 'Pediatric Dentistry',
-      description: t.dentalServices?.pediatricDesc || 'Specialized dental care for children in a comfortable environment',
+      title: t.dentalServices.pediatric,
+      description: t.dentalServices.pediatricDesc,
       features: [
-        t.dentalServices?.childCheckups || 'Child Exams',
-        t.dentalServices?.sealants || 'Sealants',
-        t.dentalServices?.fluoride || 'Fluoride Treatment',
-        t.dentalServices?.earlyOrtho || 'Early Orthodontics'
-      ]
+        t.dentalServices.childCheckups,
+        t.dentalServices.sealants,
+        t.dentalServices.fluoride,
+        t.dentalServices.earlyOrtho,
+      ],
     },
     {
-      icon: '🦷',
-      title: t.dentalServices?.surgery || 'Oral Surgery',
-      description: t.dentalServices?.surgeryDesc || 'Advanced surgical procedures for complex dental issues',
+      title: t.dentalServices.surgery,
+      description: t.dentalServices.surgeryDesc,
       features: [
-        t.dentalServices?.wisdomTeeth || 'Wisdom Teeth',
-        t.dentalServices?.implants || 'Implants',
-        t.dentalServices?.gumSurgery || 'Gum Surgery',
-        t.dentalServices?.boneGrafts || 'Bone Grafts'
-      ]
+        t.dentalServices.wisdomTeeth,
+        t.dentalServices.implants,
+        t.dentalServices.gumSurgery,
+        t.dentalServices.boneGrafts,
+      ],
     },
     {
-      icon: '🦷',
-      title: t.dentalServices?.emergency || 'Emergency Care',
-      description: t.dentalServices?.emergencyDesc || '24/7 emergency dental services for urgent dental problems',
+      title: t.dentalServices.emergency,
+      description: t.dentalServices.emergencyDesc,
       features: [
-        t.dentalServices?.toothPain || 'Tooth Pain',
-        t.dentalServices?.brokenTeeth || 'Broken Teeth',
-        t.dentalServices?.lostFillings || 'Lost Fillings',
-        t.dentalServices?.dentalTrauma || 'Dental Trauma'
-      ]
-    }
+        t.dentalServices.toothPain,
+        t.dentalServices.brokenTeeth,
+        t.dentalServices.lostFillings,
+        t.dentalServices.dentalTrauma,
+      ],
+    },
   ];
 
   return (
-    <section id="features" className="py-24 bg-gradient-to-br from-surface-soft via-white to-brand-secondary/5">
+    <section id="services" className="bg-gradient-to-br from-surface-soft via-white to-brand-secondary/5 py-24">
       <div className="mx-auto max-w-7xl px-4">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-primary/10 text-brand-primary text-sm font-medium mb-6">
-            <div className="w-2 h-2 bg-brand-primary rounded-full animate-pulse"></div>
-            {t.dentalServices?.badge || 'Comprehensive Dental Care'}
+        <div className="mb-16 text-center">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-brand-primary/10 px-4 py-2 text-sm font-medium text-brand-primary">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-brand-primary" />
+            {t.dentalServices.badge}
           </div>
-          <h2 className="text-4xl lg:text-5xl font-bold text-text-base mb-6">
-            {t.dentalServices?.title || 'Complete Dental Services'}
-          </h2>
-          <p className="text-xl text-text-mute max-w-3xl mx-auto">
-            {t.dentalServices?.subtitle || 'From routine cleanings to complex procedures, we provide comprehensive dental care for the whole family'}
-          </p>
+          <h2 className="mb-6 text-4xl font-bold text-text-base lg:text-5xl">{t.dentalServices.title}</h2>
+          <p className="mx-auto max-w-3xl text-xl text-text-mute">{t.dentalServices.subtitle}</p>
         </div>
 
-        {/* Services Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {services.map((service, index) => (
-            <Card 
-              key={index} 
-              className="p-8 hover:shadow-card-hover transition-all duration-300 group border-0 bg-white/80 backdrop-blur-sm"
-            >
-              <div className="text-center">
-                <div className="text-6xl mb-6 group-hover:scale-110 transition-transform duration-300">
-                  {service.icon}
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {services.map((service, index) => {
+            const Icon = SERVICE_ICONS[index % SERVICE_ICONS.length];
+            return (
+              <Card
+                key={service.title}
+                className="group border-0 bg-white/80 p-8 text-center shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+              >
+                <div className="mb-6 inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-primary/10 to-brand-accent/10 text-brand-primary transition-transform duration-300 group-hover:scale-110">
+                  <Icon className="h-8 w-8" strokeWidth={1.8} />
                 </div>
-                <h3 className="text-2xl font-bold text-text-base mb-4 group-hover:text-brand-primary transition-colors duration-300">
+                <h3 className="mb-4 text-2xl font-bold text-text-base transition-colors duration-300 group-hover:text-brand-primary">
                   {service.title}
                 </h3>
-                <p className="text-text-mute mb-6 leading-relaxed">
-                  {service.description}
-                </p>
-                <ul className="space-y-2">
-                  {service.features.map((feature, featureIndex) => (
-                    <li key={featureIndex} className="flex items-center gap-2 text-sm text-text-secondary">
-                      <div className="w-1.5 h-1.5 bg-brand-primary rounded-full"></div>
+                <p className="mb-6 text-text-mute leading-relaxed">{service.description}</p>
+                <ul className="space-y-2 text-sm text-text-secondary">
+                  {service.features.map((feature) => (
+                    <li key={feature} className="flex items-center gap-2">
+                      <span className="h-1.5 w-1.5 rounded-full bg-brand-primary" />
                       {feature}
                     </li>
                   ))}
                 </ul>
-              </div>
-            </Card>
-          ))}
+              </Card>
+            );
+          })}
         </div>
 
-        {/* CTA */}
-        <div className="text-center mt-16">
-          <div className="inline-flex items-center gap-4 px-8 py-4 bg-gradient-to-r from-brand-primary to-brand-accent text-white rounded-2xl shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all duration-300 cursor-pointer">
-            <span className="text-lg font-semibold">
-              {t.dentalServices?.cta || 'Book Your Appointment Today'}
-            </span>
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+        <div className="mt-16 text-center">
+          <a
+            href="#demo"
+            className="inline-flex items-center gap-4 rounded-2xl bg-gradient-to-r from-brand-primary to-brand-accent px-8 py-4 text-lg font-semibold text-white shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl"
+          >
+            {t.dentalServices.cta}
+            <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0-5 5m5-5H6" />
             </svg>
-          </div>
+          </a>
         </div>
       </div>
     </section>
   );
 }
-
